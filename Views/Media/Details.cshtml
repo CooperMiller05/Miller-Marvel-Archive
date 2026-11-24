@@ -1,63 +1,208 @@
 ﻿@model MarvelArchive.Models.Media
+
 @{
     ViewData["Title"] = Model.Title + " - Details";
 }
 
-<p><i>@Model.Type</i></p>
-<br />
-<h1>@Model.Title</h1>
-<br />
-<p>@Model.ReleaseDate | @Model.Duration m</p>
-<br />
+<div class="character-details-page">
 
-<img src="@Model.ImageUrl" width="200" />
+    <!-- Media Profile Header -->
+    <div class="character-profile-header">
 
-<br />
+        <div class="character-profile-image">
+            @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" alt="@Model.Title" />
+            }
+            else
+            {
+                <div class="character-image-placeholder">
+                    <span>No Cover Available</span>
+                </div>
+            }
+        </div>
 
-<h3>Description:</h3>
-<br />
-<p>@Model.Description</p>
-<br />
-<h3>Director:</h3>
-<p>@Model.Director</p>
-<br />
+        <div class="character-profile-info">
 
-@if (User.Identity?.IsAuthenticated == true)
-{
-    <button type="button"
-            class="btn btn-primary add-to-collection"
-            data-item-id="@Model.Id"
-            data-item-type="media">
-        Add to Collection
-    </button>
-}
+            <span class="media-type-badge">
+                @(Model.Type == "movie" ? "Movie" :
+                                Model.Type == "tvshow" ? "TV Show" : Model.Type)
+            </span>
 
-@await Html.PartialAsync("_AddToCollectionDialog")
+            <h1>@Model.Title</h1>
 
-@if (User.IsInRole("Admin"))
-{
-    <a asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
-    <a asp-action="Delete" asp-route-id="@Model.Id">Delete</a>
-}
+            <div class="media-header-details">
 
-<a asp-action="Index">Back to List</a>
+                @if (Model.ReleaseDate != null)
+                {
+                    <span>@Model.ReleaseDate</span>
+                }
 
-<h3>Character Appearances</h3>
+                @if (Model.Duration != null)
+                {
+                    <span>@Model.Duration minutes</span>
+                }
 
-@if (Model.CharacterMedia.Any())
-{
-    <ul>
-        @foreach (var cm in Model.CharacterMedia)
+                @if (!string.IsNullOrWhiteSpace(Model.Director))
+                {
+                    <span>Directed by @Model.Director</span>
+                }
+
+            </div>
+
+            <div class="character-profile-actions">
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <button type="button"
+                            class="btn btn-primary add-to-collection"
+                            data-item-id="@Model.Id"
+                            data-item-type="media">
+                        Add to Collection
+                    </button>
+                }
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-action="Edit"
+                       asp-route-id="@Model.Id"
+                       class="btn btn-outline-light">
+                        Edit Media
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@Model.Id"
+                       class="btn btn-outline-danger">
+                        Delete Media
+                    </a>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Media Information -->
+    <div class="character-details-section">
+
+        <h2>Media Information</h2>
+
+        <div class="character-identity-grid">
+
+            <div class="identity-item">
+                <label>Title</label>
+                <p>@Model.Title</p>
+            </div>
+
+            <div class="identity-item">
+                <label>Type</label>
+                <p>
+                    @(Model.Type == "movie" ? "Movie" :
+                                        Model.Type == "tvshow" ? "TV Show" : Model.Type)
+                </p>
+            </div>
+
+            <div class="identity-item">
+                <label>Release Date</label>
+                <p>@(Model.ReleaseDate?.ToString() ?? "Unknown")</p>
+            </div>
+
+            <div class="identity-item">
+                <label>Duration</label>
+                <p>
+                    @(Model.Duration != null
+                                        ? Model.Duration + " minutes"
+                                        : "Unknown")
+                </p>
+            </div>
+
+            <div class="identity-item">
+                <label>Director</label>
+                <p>
+                    @(string.IsNullOrWhiteSpace(Model.Director)
+                                        ? "Unknown" : Model.Director)
+                </p>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Saga))
+            {
+                <div class="identity-item">
+                    <label>Saga</label>
+                    <p>@Model.Saga</p>
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+    <!-- Description -->
+    <div class="character-details-section">
+
+        <h2>Description</h2>
+
+        <p class="character-description">
+            @(string.IsNullOrWhiteSpace(Model.Description)
+                        ? "No description available."
+                        : Model.Description)
+        </p>
+
+    </div>
+
+    <!-- Character Appearances -->
+    <div class="character-details-section">
+
+        <h2>Character Appearances</h2>
+
+        @if (Model.CharacterMedia.Any(cm => cm.Character != null))
         {
-            <div>
-                <img src="@cm.Character.HeroName" width="200" />
-                <br />
-                <p>@cm.Character.GetType()</p>
+            <div class="character-media-grid">
+
+                @foreach (var cm in Model.CharacterMedia.Where(cm => cm.Character != null))
+                {
+                    <a asp-controller="Character"
+                       asp-action="Details"
+                       asp-route-id="@cm.Character.Id"
+                       class="character-media-card">
+
+                        @if (!string.IsNullOrWhiteSpace(cm.Character.ImageURL))
+                        {
+                            <img src="@cm.Character.ImageURL"
+                                 alt="@cm.Character.HeroName" />
+                        }
+                        else
+                        {
+                            <div class="character-media-placeholder">
+                                No Image Available
+                            </div>
+                        }
+
+                        <div class="character-media-info">
+                            <h4>@cm.Character.HeroName</h4>
+                            <span>@cm.Character.GetAlignmentValue()</span>
+                        </div>
+
+                    </a>
+                }
+
             </div>
         }
-    </ul>
-}
-else
-{
-    <p>No Character Appearances</p>
-}
+        else
+        {
+            <p class="text-secondary">
+                No character appearances available.
+            </p>
+        }
+
+    </div>
+
+    <div class="character-details-navigation">
+        <a asp-action="Index" class="btn btn-secondary">
+            Back to Media
+        </a>
+    </div>
+
+</div>
+
+@await Html.PartialAsync("_AddToCollectionDialog")

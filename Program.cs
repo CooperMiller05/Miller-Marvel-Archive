@@ -30,6 +30,12 @@ builder.Services.AddHttpClient<MCUApiService>(client =>
         $"https://mcuapi.up.railway.app/api/v1/");
 });
 
+builder.Services.AddHttpClient<ComicApiService>(client =>
+{
+    client.BaseAddress = new Uri(
+        $"https://marvel.emreparker.com/v1/");
+});
+
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())

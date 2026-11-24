@@ -29,6 +29,7 @@ namespace MarvelArchive.Controllers
                 Type = m.Type,
                 Title = m.Title,
                 Description = m.Description,
+                ImageURL = m.ImageUrl,
                 IsVisible = m.IsVisible
             }).ToListAsync();
 

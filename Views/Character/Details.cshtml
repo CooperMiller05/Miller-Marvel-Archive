@@ -1,177 +1,295 @@
 ﻿@model MarvelArchive.Models.Character
+
 @{
-    ViewData["Title"] = @Model.HeroName + " - Details";
+    ViewData["Title"] = Model.HeroName + " - Details";
 }
 
-<h1>@Model.HeroName</h1>
+<div class="character-details-page">
 
-<br />
-<hr />
-<br />
+    <div class="character-profile-header">
 
-<h3>Identity</h3>
-<br />
-<label>Real Name:</label>
-<p>@Model.RealName</p>
-<br />
-<label>Aliases:</label>
-<p>@Model.Aliases</p>
-<br />
-<label>Gender:</label>
-<p>@Model.Gender</p>
-<br />
-<label>Race:</label>
-<p>@Model.Race</p>
-<br />
-<label>Place of Origin:</label>
-<p>@Model.PlaceOfOrigin</p>
-<br />
-<label>Alignment:</label>
-<p>@Model.GetAlignmentValue()</p>
+        <div class="character-profile-image">
+            @if (!string.IsNullOrWhiteSpace(Model.ImageURL))
+            {
+                <img src="@Model.ImageURL" alt="@Model.HeroName" />
+            }
+            else
+            {
+                <div class="character-image-placeholder">
+                    <span>No Image Available</span>
+                </div>
+            }
+        </div>
 
-<br />
-<hr />
-<br />
+        <div class="character-profile-info">
+            <h1>@Model.HeroName</h1>
 
-<h3>Description</h3>
-<br />
-<p>@Model.Description</p>
+            @if (!string.IsNullOrWhiteSpace(Model.RealName))
+            {
+                <h4>@Model.RealName</h4>
+            }
 
-<br />
-<hr />
-<br />
+            <span class="character-alignment-badge
+                @(Model.Alignment == "good" ? "alignment-good" :
+                                    Model.Alignment == "bad" ? "alignment-bad" : "alignment-unknown")">
+                @Model.GetAlignmentValue()
+            </span>
 
-<h3>Power Stats</h3>
-<br />
-<label>Intelligence</label>
-<div style="width: 200px;">
-    <canvas id="intelligenceChart"></canvas>
+            <div class="character-profile-actions">
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <button type="button"
+                            class="btn btn-primary add-to-collection"
+                            data-item-id="@Model.Id"
+                            data-item-type="character">
+                        Add to Collection
+                    </button>
+                }
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-action="Edit"
+                       asp-route-id="@Model.Id"
+                       class="btn btn-outline-light">
+                        Edit Character
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@Model.Id"
+                       class="btn btn-outline-danger">
+                        Delete Character
+                    </a>
+                }
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="character-details-section">
+
+        <h2>Identity</h2>
+
+        <div class="character-identity-grid">
+
+            <div class="identity-item">
+                <label>Real Name</label>
+                <p>@Model.RealName</p>
+            </div>
+
+            <div class="identity-item">
+                <label>Aliases</label>
+                <p>@Model.Aliases</p>
+            </div>
+
+            <div class="identity-item">
+                <label>Gender</label>
+                <p>@Model.Gender</p>
+            </div>
+
+            <div class="identity-item">
+                <label>Race</label>
+                <p>@Model.Race</p>
+            </div>
+
+            <div class="identity-item">
+                <label>Place of Origin</label>
+                <p>@Model.PlaceOfOrigin</p>
+            </div>
+
+            <div class="identity-item">
+                <label>Alignment</label>
+                <p>@Model.GetAlignmentValue()</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="character-details-section">
+
+        <h2>Description</h2>
+
+        <p class="character-description">
+            @(string.IsNullOrWhiteSpace(Model.Description) ? "No description available." : Model.Description)
+        </p>
+
+    </div>
+
+    <div class="character-details-section">
+
+        <h2>Power Statistics</h2>
+
+        <div class="character-stats-grid">
+
+            <div class="stat-card">
+                <h4>Intelligence</h4>
+                <div class="stat-chart-container">
+                    <canvas id="intelligenceChart"></canvas>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <h4>Strength</h4>
+                <div class="stat-chart-container">
+                    <canvas id="strengthChart"></canvas>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <h4>Speed</h4>
+                <div class="stat-chart-container">
+                    <canvas id="speedChart"></canvas>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <h4>Durability</h4>
+                <div class="stat-chart-container">
+                    <canvas id="durabilityChart"></canvas>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <h4>Power</h4>
+                <div class="stat-chart-container">
+                    <canvas id="powerChart"></canvas>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <h4>Combat</h4>
+                <div class="stat-chart-container">
+                    <canvas id="combatChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="character-details-section">
+
+        <h2>Movie / TV Show Appearances</h2>
+
+        @if (Model.CharacterMedia.Any(cm => cm.Media != null))
+        {
+            <div class="character-media-grid">
+
+                @foreach (var cm in Model.CharacterMedia.Where(cm => cm.Media != null))
+                {
+                    <a asp-controller="Media"
+                       asp-action="Details"
+                       asp-route-id="@cm.Media.Id"
+                       class="character-media-card">
+
+                        @if (!string.IsNullOrWhiteSpace(cm.Media.ImageUrl))
+                        {
+                            <img src="@cm.Media.ImageUrl" alt="@cm.Media.Title" />
+                        }
+                        else
+                        {
+                            <div class="character-media-placeholder">
+                                No Cover Available
+                            </div>
+                        }
+
+                        <div class="character-media-info">
+                            <h4>@cm.Media.Title</h4>
+                            <span>
+                                @(cm.Media.Type == "movie" ? "Movie" : cm.Media.Type == "tvshow" ? "TV Show" : cm.Media.Type)
+                            </span>
+                        </div>
+                    </a>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="text-secondary">
+                No movie or TV show appearances.
+            </p>
+        }
+    </div>
+
+    <div class="character-details-navigation">
+        <a asp-action="Index" class="btn btn-secondary">
+            Back to Characters
+        </a>
+    </div>
+
 </div>
-
-<label>Strength</label>
-<div style="width: 200px;">
-    <canvas id="strengthChart"></canvas>
-</div>
-
-<label>Speed</label>
-<div style="width: 200px;">
-    <canvas id="speedChart"></canvas>
-</div>
-
-<label>Durability</label>
-<div style="width: 200px;">
-    <canvas id="durabilityChart"></canvas>
-</div>
-
-<label>Power</label>
-<div style="width: 200px;">
-    <canvas id="powerChart"></canvas>
-</div>
-
-<label>Combat</label>
-<div style="width: 200px;">
-    <canvas id="combatChart"></canvas>
-</div>
-<br /><br />
-
-@if (User.Identity?.IsAuthenticated == true)
-{
-    <button type="button"
-            class="btn btn-primary add-to-collection"
-            data-item-id="@Model.Id"
-            data-item-type="character">
-        Add to Collection
-    </button>
-}
 
 @await Html.PartialAsync("_AddToCollectionDialog")
 
-@if (User.IsInRole("Admin"))
-{
-    <a asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
-    <a asp-action="Delete" asp-route-id="@Model.Id">Delete</a>
-}
 
-<a asp-action="Index">Back to List</a>
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-<h3>Media Appearances</h3>
+    <script>
+        function createCenterText(value) {
+            return {
+                id: "centerText",
 
-@if (Model.CharacterMedia.Any())
-{
-    <ul>
-        @foreach (var cm in Model.CharacterMedia)
-        {
-            <div>
-                <img src="@cm.Media.ImageUrl" width="200"/>
-                <br />
-                <p>@cm.Media.Title</p>
-            </div>
-        }
-    </ul>
-}
-else
-{
-    <p>No Movie/TV Show Appearances</p>
-}
+                beforeDraw(chart) {
+                    const { ctx } = chart;
+                    const center = chart.getDatasetMeta(0).data[0];
 
+                    if (!center) return;
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+                    ctx.save();
+                    ctx.font = "bold 26px Arial";
+                    ctx.fillStyle = "#ffffff";
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "middle";
 
-<script>
-    function createCenterText(value) {
-        return {
-            id: "centerText",
-
-            beforeDraw(chart) {
-                const { ctx } = chart;
-
-                ctx.save();
-
-                ctx.font = "bold 30px Arial";
-                ctx.fillStyle = "black";
-                ctx.textAlign = "center";
-                ctx.textBaseline = "middle";
-
-                ctx.fillText(
-                    value,
-                    chart.getDatasetMeta(0).data[0].x,
-                    chart.getDatasetMeta(0).data[0].y
-                );
-
-                ctx.restore();
-            }
-        };
-    }
-
-    function createStatChart(canvasId, value, color) {
-        const remaining = 100 - value;
-        const canvas = document.getElementById(canvasId);
-
-        new Chart(canvas, {
-        type: "doughnut",
-
-        data: {
-            datasets: [{
-                data: [remaining, value],
-                backgroundColor: ["lightgray", color]
-            }]
-        },
-        plugins: [createCenterText(value)],
-
-        options: {
-            plugins: {
-                legend: {
-                    display: false
+                    ctx.fillText(value, center.x, center.y);
+                    ctx.restore();
                 }
-            }
+            };
         }
-    });
-    }
 
-    createStatChart("intelligenceChart", @Model.Intelligence, "blue");
-    createStatChart("strengthChart", @Model.Strength, "red");
-    createStatChart("speedChart", @Model.Speed, "green");
-    createStatChart("durabilityChart", @Model.Durability, "orange");
-    createStatChart("powerChart", @Model.Power, "purple");
-    createStatChart("combatChart", @Model.Combat, "yellow");
-</script>
+        function createStatChart(canvasId, value, color) {
+            const canvas = document.getElementById(canvasId);
+
+            if (!canvas) return;
+
+            new Chart(canvas, {
+                type: "doughnut",
+
+                data: {
+                    datasets: [{
+                        data: [100 - value, value],
+                        backgroundColor: ["#30343b", color],
+                        borderWidth: 0
+                    }]
+                },
+
+                plugins: [createCenterText(value)],
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    cutout: "75%",
+
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            enabled: false
+                        }
+                    }
+                }
+            });
+        }
+
+        createStatChart("intelligenceChart", @Model.Intelligence, "#3498db");
+        createStatChart("strengthChart", @Model.Strength, "#e62429");
+        createStatChart("speedChart", @Model.Speed, "#2ecc71");
+        createStatChart("durabilityChart", @Model.Durability, "#f39c12");
+        createStatChart("powerChart", @Model.Power, "#9b59b6");
+        createStatChart("combatChart", @Model.Combat, "#f1c40f");
+    </script>
+}

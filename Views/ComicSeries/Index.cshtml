@@ -1,0 +1,233 @@
+﻿@model IEnumerable<MarvelArchive.Models.ComicSeries>
+
+@{
+    ViewData["Title"] = "Comic Series";
+}
+
+<h1>Marvel Comic Series</h1>
+
+<form asp-action="Index" method="get" class="character-filter-form">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-7">
+            <label for="search" class="form-label">Search Comic Series</label>
+            <div class="search-container">
+                <input type="search"
+                       id="search"
+                       name="search"
+                       class="form-control"
+                       value="@ViewBag.Search"
+                       placeholder="Search comic series..."
+                       autocomplete="off" />
+
+                <div id="searchSuggestions" class="search-suggestions"></div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <label for="sort" class="form-label">Sort</label>
+            <select id="sort" name="sort" class="form-select">
+                <option value="atoz" selected="@(ViewBag.Sort == "atoz" ? "selected" : null)">A - Z</option>
+                <option value="ztoa" selected="@(ViewBag.Sort == "ztoa" ? "selected" : null)">Z - A</option>
+            </select>
+        </div>
+
+        <div class="col-md-2 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Search</button>
+            <a asp-action="Index" class="btn btn-secondary">Reset</a>
+        </div>
+    </div>
+</form>
+
+@if (User.IsInRole("Admin"))
+{
+    <div class="mt-4">
+        <a asp-action="Create" class="btn btn-primary">+ Create Comic Series</a>
+    </div>
+}
+
+<div class="table-responsive mt-4">
+    <table id="comicTable" class="table archive-table">
+        <thead>
+            <tr>
+                <th>Cover</th>
+                <th>Comic Series</th>
+                <th class="actions-column">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="comicList">
+            @foreach (var series in Model)
+            {
+                @if (User.IsInRole("Admin") || series.IsVisible)
+                {
+                    <tr class="clickable-row"
+                        data-details-url="@Url.Action("Details", new { id = series.Id })"
+                        tabindex="0"
+                        aria-label="View details for @series.Title">
+
+                        <td>
+                            @if (!string.IsNullOrWhiteSpace(series.ImageUrl))
+                            {
+                                <img src="@series.ImageUrl"
+                                     alt="@series.Title cover"
+                                     class="comic-cover-thumbnail" />
+                            }
+                            else
+                            {
+                                <div class="comic-cover-placeholder">
+                                    No Cover
+                                </div>
+                            }
+                        </td>
+
+                        <td>
+                            <a asp-action="Details"
+                               asp-route-id="@series.Id"
+                               class="character-name-link">
+                                @series.Title
+                            </a>
+                        </td>
+
+                        <td class="character-actions">
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <a class="btn btn-sm btn-outline-light"
+                                   asp-action="Edit"
+                                   asp-route-id="@series.Id">
+                                    Edit
+                                </a>
+
+                                <a class="btn btn-sm btn-outline-danger"
+                                   asp-action="Delete"
+                                   asp-route-id="@series.Id">
+                                    Delete
+                                </a>
+                            }
+
+                            @if (User.Identity?.IsAuthenticated == true)
+                            {
+                                <button type="button"
+                                        class="btn btn-sm btn-primary add-to-collection"
+                                        data-series-id="@series.Id"
+                                        data-item-type="series">
+                                    Add to Collection
+                                </button>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+@await Html.PartialAsync("_AddToCollectionDialog")
+
+@if (ViewBag.TotalPages > 1)
+{
+    <div class="pagination-container mt-4">
+        @if (ViewBag.CurrentPage > 1)
+        {
+            <a asp-action="Index"
+               asp-route-search="@ViewBag.Search"
+               asp-route-sort="@ViewBag.Sort"
+               asp-route-page="@(ViewBag.CurrentPage - 1)"
+               class="btn btn-outline-light">
+                Previous
+            </a>
+        }
+
+        <span class="mx-3">
+            Page @ViewBag.CurrentPage of @ViewBag.TotalPages
+        </span>
+
+        @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+        {
+            <a asp-action="Index"
+               asp-route-search="@ViewBag.Search"
+               asp-route-sort="@ViewBag.Sort"
+               asp-route-page="@(ViewBag.CurrentPage + 1)"
+               class="btn btn-outline-light">
+                Next
+            </a>
+        }
+    </div>
+}
+
+@section Scripts {
+    <script>
+        // Make comic series rows clickable.
+        document.querySelectorAll(".clickable-row").forEach(row => {
+            const detailsUrl = row.dataset.detailsUrl;
+
+            row.addEventListener("click", function (event) {
+                if (event.target.closest("a, button")) {
+                    return;
+                }
+
+                window.location.href = detailsUrl;
+            });
+
+            row.addEventListener("keydown", function (event) {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    window.location.href = detailsUrl;
+                }
+            });
+        });
+
+        // Comic series search suggestions.
+        const searchInput = document.getElementById("search");
+        const suggestionsContainer = document.getElementById("searchSuggestions");
+
+        const suggestionsUrl = '@Url.Action("SearchSuggestions", "ComicSeries")';
+        const detailsUrl = '@Url.Action("Details", "ComicSeries")';
+
+        searchInput.addEventListener("input", function () {
+            const searchTerm = searchInput.value.trim();
+
+            if (searchTerm.length < 2) {
+                suggestionsContainer.innerHTML = "";
+                suggestionsContainer.style.display = "none";
+                return;
+            }
+
+            const url = `${suggestionsUrl}?term=${encodeURIComponent(searchTerm)}`;
+
+            fetch(url)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error: ${response.status}`);
+                    }
+
+                    return response.json();
+                })
+                .then(data => {
+                    suggestionsContainer.innerHTML = "";
+
+                    if (data.length === 0) {
+                        suggestionsContainer.style.display = "none";
+                        return;
+                    }
+
+                    data.forEach(series => {
+                        const suggestion = document.createElement("a");
+
+                        suggestion.classList.add("search-suggestion");
+                        suggestion.href = `${detailsUrl}/${series.id}`;
+
+                        const title = document.createElement("strong");
+                        title.textContent = series.title;
+
+                        suggestion.appendChild(title);
+                        suggestionsContainer.appendChild(suggestion);
+                    });
+
+                    suggestionsContainer.style.display = "block";
+                })
+                .catch(error => {
+                    console.error("Search request failed:", error);
+                });
+        });
+    </script>
+}

@@ -18,6 +18,12 @@ namespace MarvelArchive.Data
             base.OnModelCreating(modelBuilder);
 
             modelBuilder.Entity<CharacterMedia>().HasKey(cm => new { cm.CharacterId, cm.MediaId });
+
+            modelBuilder.Entity<ComicSeries>().HasMany(s => s.ComicIssues).WithOne(i => i.ComicSeries).HasForeignKey(i => i.SeriesId).HasPrincipalKey(s => s.SeriesId).IsRequired(false);
+
+            modelBuilder.Entity<ComicSeries>().HasIndex(s => s.SeriesId).IsUnique();
+
+            modelBuilder.Entity<ComicIssue>().HasIndex(i => i.IssueId).IsUnique();
         }
 
         public DbSet<CharacterMedia> CharacterMedia { get; set; }

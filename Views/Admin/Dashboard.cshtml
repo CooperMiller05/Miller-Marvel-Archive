@@ -7,3 +7,17 @@
 <a class="nav-link text-dark" asp-area="" asp-controller="Character" asp-action="Create">Create New Character</a>
 <a class="nav-link text-dark" asp-area="" asp-controller="Media" asp-action="Create">Create New Media</a>
 <a class="nav-link text-dark" asp-area="" asp-controller="Admin" asp-action="AddConnection">Create New Connection</a>
+<form asp-controller="ComicSeries"
+      asp-action="ImportComicSeries"
+      method="post">
+    <button type="submit" class="btn btn-primary">
+        Import All Comic Series
+    </button>
+</form>
+<form asp-controller="ComicIssue"
+      asp-action="ImportAllComicIssues"
+      method="post">
+    <button type="submit" class="btn btn-primary">
+        Import All Comic Issues
+    </button>
+</form>

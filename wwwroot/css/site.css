@@ -1,25 +1,188 @@
+
+/* =========================================
+   BASE STYLING
+========================================= */
+
+:root {
+    --marvel-red: #e62429;
+    --marvel-red-hover: #c51d22;
+    --background-main: #111214;
+    --background-secondary: #191b1f;
+    --background-card: #202329;
+    --border-color: #30343b;
+    --text-primary: #f5f5f5;
+    --text-secondary: #a6a9b0;
+}
+
 html {
-  font-size: 14px;
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    html {
+        font-size: 16px;
+    }
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
+    min-height: 100vh;
+    background-color: var(--background-main);
+    color: var(--text-primary);
+    font-family: Arial, Helvetica, sans-serif;
 }
+
+main {
+    min-height: 80vh;
+}
+
+h1, h2, h3, h4, h5 {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+p {
+    color: var(--text-secondary);
+}
+
+
+/* =========================================
+   FOCUS EFFECTS
+========================================= */
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus,
+.form-select:focus {
+    box-shadow: 0 0 0 0.2rem rgba(230, 36, 41, 0.2);
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.navbar {
+    background-color: #191b1f !important;
+    border-bottom: 2px solid var(--marvel-red);
+    padding: 14px 0;
+}
+
+.navbar-brand {
+    color: white !important;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.navbar .nav-link {
+    color: #c5c7cc !important;
+    transition: color 0.2s ease;
+}
+
+    .navbar .nav-link:hover {
+        color: var(--marvel-red) !important;
+    }
+
+
+/* =========================================
+   CARDS
+========================================= */
+
+.card {
+    background-color: var(--background-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-primary);
+    overflow: hidden;
+}
+
+.card-title {
+    color: var(--text-primary);
+}
+
+.card-body {
+    color: var(--text-secondary);
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.btn-primary {
+    background-color: var(--marvel-red);
+    border-color: var(--marvel-red);
+    color: white;
+}
+
+    .btn-primary:hover {
+        background-color: var(--marvel-red-hover);
+        border-color: var(--marvel-red-hover);
+        color: white;
+    }
+
+.btn-secondary {
+    background-color: #34383f;
+    border-color: #34383f;
+    color: white;
+}
+
+    .btn-secondary:hover {
+        background-color: #454a53;
+        border-color: #454a53;
+        color: white;
+    }
+
+
+/* =========================================
+   FORMS
+========================================= */
+
+.form-control,
+.form-select {
+    background-color: #191b1f;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        background-color: #191b1f;
+        border-color: var(--marvel-red);
+        color: white;
+    }
+
+    .form-control::placeholder {
+        color: #858991;
+    }
+
+.form-label {
+    color: var(--text-primary);
+}
+
+
+/* =========================================
+   LINKS
+========================================= */
+
+a {
+    color: var(--marvel-red);
+    text-decoration: none;
+}
+
+    a:hover {
+        color: #ff5559;
+    }
+
+
+/* =========================================
+   SEARCH SUGGESTIONS
+========================================= */
 
 .search-container {
     position: relative;
@@ -31,8 +194,8 @@ body {
     top: 100%;
     left: 0;
     right: 0;
-    background-color: white;
-    border: 1px solid #ccc;
+    background-color: var(--background-card);
+    border: 1px solid var(--border-color);
     border-top: none;
     border-radius: 0 0 6px 6px;
     z-index: 1000;
@@ -42,11 +205,522 @@ body {
 .search-suggestion {
     display: block;
     padding: 10px 12px;
-    color: #222;
+    color: var(--text-primary);
     text-decoration: none;
     cursor: pointer;
 }
 
     .search-suggestion:hover {
-        background-color: #f0f0f0;
+        background-color: #30343b;
+        color: white;
     }
+
+
+/* =========================================
+   MARVEL ARCHIVE TABLES
+========================================= */
+
+.archive-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: var(--background-secondary);
+    margin-top: 20px;
+}
+
+    /* Table header */
+
+    .archive-table thead th {
+        background-color: #292c33;
+        color: white;
+        padding: 17px 20px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        border-bottom: 2px solid var(--marvel-red);
+        white-space: nowrap;
+    }
+
+    /* Table rows */
+
+    .archive-table tbody tr {
+        background-color: #202329;
+        transition: background-color 0.2s ease;
+    }
+
+        .archive-table tbody tr:nth-child(even) {
+            background-color: #191c21;
+        }
+
+    .archive-table tbody td {
+        color: #d5d7dc;
+        padding: 16px 20px;
+        vertical-align: middle;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    /* Hover effect */
+
+    .archive-table tbody tr:hover {
+        background-color: #30343b;
+    }
+
+    /* Character names */
+
+    .archive-table tbody td:first-child a {
+        color: white;
+        font-weight: 700;
+        font-size: 1rem;
+    }
+
+        .archive-table tbody td:first-child a:hover {
+            color: var(--marvel-red);
+        }
+
+    /* Action buttons */
+
+    .archive-table .btn {
+        margin: 2px;
+        border-radius: 6px;
+        font-weight: 600;
+    }
+
+    /* Last row */
+
+    .archive-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+/* Responsive wrapper */
+
+.table-responsive {
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+
+/* =========================================
+   LEAFLET MAP
+========================================= */
+
+#map {
+    height: 600px;
+    width: 100%;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    background-color: var(--background-secondary);
+    border-top: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 20px 0;
+}
+
+/* Keep content clear of the footer */
+main {
+    padding-bottom: 100px;
+}
+
+.pagination-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    margin: 30px auto 50px;
+    color: var(--text-secondary);
+}
+
+
+/* =========================================
+   MEDIA INDEX
+========================================= */
+
+.media-description {
+    max-width: 450px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   COMIC SERIES INDEX
+========================================= */
+
+.comic-cover-thumbnail {
+    width: 65px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    display: block;
+}
+
+.comic-cover-placeholder {
+    width: 65px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 5px;
+    border: 1px dashed var(--border-color);
+    background-color: #292c33;
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+}
+
+
+/* =========================================
+   MEDIA COVER IMAGES
+========================================= */
+
+.media-cover-thumbnail {
+    width: 130px;
+    height: 185px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    display: block;
+}
+
+.media-cover-placeholder {
+    width: 130px;
+    height: 185px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 5px;
+    border: 1px dashed var(--border-color);
+    background-color: #292c33;
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+}
+
+
+/* ========================================
+   CHARACTER DETAILS PAGE
+======================================== */
+
+.character-details-page {
+    margin-top: 25px;
+    margin-bottom: 50px;
+}
+
+/* Profile Header */
+
+.character-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding: 30px;
+    background-color: var(--background-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.character-profile-image {
+    width: 220px;
+    height: 260px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: var(--background-card);
+}
+
+    .character-profile-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+.character-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.character-profile-info {
+    flex: 1;
+}
+
+    .character-profile-info h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--text-primary);
+        margin-bottom: 8px;
+    }
+
+    .character-profile-info h4 {
+        color: var(--text-secondary);
+        font-weight: 400;
+        margin-bottom: 18px;
+    }
+
+.character-alignment-badge {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.alignment-good {
+    background-color: rgba(40, 167, 69, 0.15);
+    color: #58d68d;
+}
+
+.alignment-bad {
+    background-color: rgba(230, 36, 41, 0.15);
+    color: #ff6468;
+}
+
+.alignment-unknown {
+    background-color: rgba(166, 169, 176, 0.15);
+    color: var(--text-secondary);
+}
+
+.character-profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Details Sections */
+
+.character-details-section {
+    background-color: var(--background-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 25px 30px;
+    margin-bottom: 25px;
+}
+
+    .character-details-section h2 {
+        color: var(--text-primary);
+        font-size: 1.4rem;
+        font-weight: 700;
+        padding-bottom: 15px;
+        margin-bottom: 22px;
+        border-bottom: 2px solid var(--marvel-red);
+    }
+
+/* Identity Grid */
+
+.character-identity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px 30px;
+}
+
+.identity-item label {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 7px;
+}
+
+.identity-item p {
+    color: var(--text-primary);
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* Description */
+
+.character-description {
+    color: #d5d7dc;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* Navigation */
+
+.character-details-navigation {
+    margin-top: 30px;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 768px) {
+
+    .character-profile-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+        gap: 20px;
+    }
+
+    .character-profile-image {
+        width: 180px;
+        height: 220px;
+    }
+
+    .character-profile-info h1 {
+        font-size: 2rem;
+    }
+
+    .character-identity-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .character-details-section {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .character-identity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .character-profile-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+        .character-profile-actions .btn {
+            width: 100%;
+        }
+}
+
+/* ========================================
+   CHARACTER POWER STATISTICS
+======================================== */
+
+.character-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background-color: var(--background-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 22px;
+    text-align: center;
+}
+
+    .stat-card h4 {
+        color: var(--text-primary);
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+.stat-chart-container {
+    width: 100%;
+    max-width: 190px;
+    margin: 0 auto;
+}
+
+/* ========================================
+   CHARACTER MEDIA APPEARANCES
+======================================== */
+
+.character-media-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.character-media-card {
+    display: block;
+    overflow: hidden;
+    background-color: var(--background-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+    .character-media-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--marvel-red);
+    }
+
+    .character-media-card img,
+    .character-media-placeholder {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        display: block;
+    }
+
+.character-media-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #292c33;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.character-media-info {
+    padding: 15px;
+}
+
+    .character-media-info h4 {
+        color: var(--text-primary);
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .character-media-info span {
+        color: var(--text-secondary);
+        font-size: 0.8rem;
+    }
+
+/* Responsive */
+
+@media (max-width: 992px) {
+    .character-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .character-media-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .character-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .character-media-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .character-media-card img,
+    .character-media-placeholder {
+        height: 190px;
+    }
+}

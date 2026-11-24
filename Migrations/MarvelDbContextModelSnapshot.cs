@@ -176,9 +176,6 @@ namespace MarvelArchive.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int?>("ComicSeriesId")
-                        .HasColumnType("int");
-
                     b.Property<string>("Creators")
                         .HasColumnType("nvarchar(max)");
 
@@ -192,10 +189,13 @@ namespace MarvelArchive.Migrations
                     b.Property<bool>("IsVisible")
                         .HasColumnType("bit");
 
+                    b.Property<int>("IssueId")
+                        .HasColumnType("int");
+
                     b.Property<int?>("IssueNumber")
                         .HasColumnType("int");
 
-                    b.Property<DateOnly>("ReleaseDate")
+                    b.Property<DateOnly?>("ReleaseDate")
                         .HasColumnType("date");
 
                     b.Property<int?>("SeriesId")
@@ -207,7 +207,10 @@ namespace MarvelArchive.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ComicSeriesId");
+                    b.HasIndex("IssueId")
+                        .IsUnique();
+
+                    b.HasIndex("SeriesId");
 
                     b.ToTable("ComicIssues");
                 });
@@ -223,11 +226,20 @@ namespace MarvelArchive.Migrations
                     b.Property<string>("ImageUrl")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("IsVisible")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("SeriesId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("SeriesId")
+                        .IsUnique();
 
                     b.ToTable("ComicSeries");
                 });
@@ -346,9 +358,12 @@ namespace MarvelArchive.Migrations
 
             modelBuilder.Entity("MarvelArchive.Models.ComicIssue", b =>
                 {
-                    b.HasOne("MarvelArchive.Models.ComicSeries", null)
+                    b.HasOne("MarvelArchive.Models.ComicSeries", "ComicSeries")
                         .WithMany("ComicIssues")
-                        .HasForeignKey("ComicSeriesId");
+                        .HasForeignKey("SeriesId")
+                        .HasPrincipalKey("SeriesId");
+
+                    b.Navigation("ComicSeries");
                 });
 
             modelBuilder.Entity("MarvelArchive.Models.Character", b =>
