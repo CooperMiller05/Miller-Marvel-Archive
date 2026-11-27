@@ -1,64 +1,142 @@
 ﻿@model MarvelArchive.Models.Character
+
 @{
     ViewData["Title"] = "Create Character";
 }
 
-<h1>Create New Character</h1>
+<div class="archive-form-page">
+    <div class="archive-form-header">
+        <div>
+            <span class="archive-form-eyebrow">THE MARVEL ARCHIVE</span>
+            <h1>Create New Character</h1>
+            <p>Add a new hero or villain to the archive.</p>
+        </div>
+    </div>
 
-<form asp-action="Create" method="post">
-    <label>Hero/Villain Name:</label>
-    <input asp-for="HeroName" />
-    <br />
-    <label>Real Name:</label>
-    <input asp-for="RealName" />
-    <br />
-    <label>Aliases:</label>
-    <input asp-for="Aliases" />
-    <br />
-    <label>Place of Birth:</label>
-    <input asp-for="PlaceOfOrigin" />
-    <br />
-    <label>Gender:</label>
-    <input asp-for="Gender" />
-    <br />
-    <label>Race:</label>
-    <input asp-for="Race" />
-    <br />
-    <label>Alignment:</label>
-    <input asp-for="Alignment" />
-    <br />
-    <label>Description:</label>
-    <textarea asp-for="Description"></textarea>
-    <br />
-    <hr />
-    <br />
-    <h3>Power Stats</h3>
-    <br />
-    <label>Intelligence:</label>
-    <input asp-for="Intelligence" />
-    <br />
-    <label>Strength:</label>
-    <input asp-for="Strength" />
-    <br />
-    <label>Speed:</label>
-    <input asp-for="Speed" />
-    <br />
-    <label>Durability:</label>
-    <input asp-for="Durability" />
-    <br />
-    <label>Power:</label>
-    <input asp-for="Power" />
-    <br />
-    <label>Combat:</label>
-    <input asp-for="Combat" />
-    <br />
-    <label>Image:</label>
-    <input type="text" asp-for="ImageURL" />
-    <br />
-    <label>Do you want to make this visible?</label>
-    <input asp-for="IsVisible" />
-    <br />
-    <button type="submit">Save</button>
-</form>
+    <form asp-action="Create" method="post" class="archive-form">
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
 
-<a asp-action="Index">Cancel</a>
+        <section class="form-section">
+            <h2>Character Identity</h2>
+            <p class="form-section-description">Basic information about this character.</p>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label asp-for="HeroName">Hero / Villain Name</label>
+                    <input asp-for="HeroName" placeholder="e.g. Spider-Man" />
+                    <span asp-validation-for="HeroName" class="field-validation"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="RealName">Real Name</label>
+                    <input asp-for="RealName" placeholder="e.g. Peter Parker" />
+                    <span asp-validation-for="RealName" class="field-validation"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Aliases">Aliases</label>
+                    <input asp-for="Aliases" placeholder="Other known names" />
+                    <span asp-validation-for="Aliases" class="field-validation"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="PlaceOfOrigin">Place of Origin</label>
+                    <input asp-for="PlaceOfOrigin" placeholder="e.g. Queens, New York" />
+                    <span asp-validation-for="PlaceOfOrigin" class="field-validation"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Gender">Gender</label>
+                    <input asp-for="Gender" />
+                    <span asp-validation-for="Gender" class="field-validation"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Race">Race</label>
+                    <input asp-for="Race" />
+                    <span asp-validation-for="Race" class="field-validation"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Alignment">Alignment</label>
+                    <input asp-for="Alignment" placeholder="e.g. Good, Bad, Neutral" />
+                    <span asp-validation-for="Alignment" class="field-validation"></span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Description">Description</label>
+                <textarea asp-for="Description" rows="5"
+                          placeholder="Enter a description of this character..."></textarea>
+                <span asp-validation-for="Description" class="field-validation"></span>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Power Statistics</h2>
+            <p class="form-section-description">Enter each power statistic from 0 to 100.</p>
+
+            <div class="form-grid stats-form-grid">
+                <div class="form-group">
+                    <label asp-for="Intelligence">Intelligence</label>
+                    <input asp-for="Intelligence" type="number" min="0" max="100" />
+                    <span asp-validation-for="Intelligence" class="field-validation"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Strength">Strength</label>
+                    <input asp-for="Strength" type="number" min="0" max="100" />
+                    <span asp-validation-for="Strength" class="field-validation"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Speed">Speed</label>
+                    <input asp-for="Speed" type="number" min="0" max="100" />
+                    <span asp-validation-for="Speed" class="field-validation"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Durability">Durability</label>
+                    <input asp-for="Durability" type="number" min="0" max="100" />
+                    <span asp-validation-for="Durability" class="field-validation"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Power">Power</label>
+                    <input asp-for="Power" type="number" min="0" max="100" />
+                    <span asp-validation-for="Power" class="field-validation"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Combat">Combat</label>
+                    <input asp-for="Combat" type="number" min="0" max="100" />
+                    <span asp-validation-for="Combat" class="field-validation"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Appearance & Visibility</h2>
+            <p class="form-section-description">Add an image and choose whether the character appears publicly.</p>
+
+            <div class="form-group">
+                <label asp-for="ImageURL">Image URL</label>
+                <input asp-for="ImageURL" placeholder="https://..." />
+                <span asp-validation-for="ImageURL" class="field-validation"></span>
+            </div>
+
+            <div class="form-checkbox-group">
+                <div>
+                    <label asp-for="IsVisible">Visible to the public</label>
+                    <p>When enabled, this character can appear in the public archive.</p>
+                </div>
+                <input asp-for="IsVisible" />
+            </div>
+        </section>
+
+        <div class="archive-form-actions">
+            <button type="submit" class="archive-button archive-button-primary">Save Character</button>
+            <a asp-action="Index" class="archive-button archive-button-secondary">Cancel</a>
+        </div>
+    </form>
+</div>

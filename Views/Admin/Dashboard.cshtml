@@ -1,23 +1,164 @@
 ﻿@{
-    ViewData["Title"] = "Dashboard";
+    ViewData["Title"] = "Admin Dashboard";
 }
 
-<h1>Dashboard</h1>
+<div class="admin-dashboard">
 
-<a class="nav-link text-dark" asp-area="" asp-controller="Character" asp-action="Create">Create New Character</a>
-<a class="nav-link text-dark" asp-area="" asp-controller="Media" asp-action="Create">Create New Media</a>
-<a class="nav-link text-dark" asp-area="" asp-controller="Admin" asp-action="AddConnection">Create New Connection</a>
-<form asp-controller="ComicSeries"
-      asp-action="ImportComicSeries"
-      method="post">
-    <button type="submit" class="btn btn-primary">
-        Import All Comic Series
-    </button>
-</form>
-<form asp-controller="ComicIssue"
-      asp-action="ImportAllComicIssues"
-      method="post">
-    <button type="submit" class="btn btn-primary">
-        Import All Comic Issues
-    </button>
-</form>
+    <div class="dashboard-header">
+        <div>
+            <span class="dashboard-eyebrow">THE MARVEL ARCHIVE</span>
+            <h1>Admin Control Center</h1>
+            <p>Manage archive content and import data from external sources.</p>
+        </div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <section class="dashboard-section">
+
+        <div class="dashboard-section-header">
+            <h2>Quick Actions</h2>
+            <p>Manually add new content to the archive.</p>
+        </div>
+
+        <div class="dashboard-action-grid">
+
+            <a class="dashboard-action-card"
+               asp-controller="Character"
+               asp-action="Create">
+                <div class="dashboard-card-icon">CH</div>
+                <div class="dashboard-card-content">
+                    <h3>Create Character</h3>
+                    <p>Add a new hero, villain, or other character.</p>
+                </div>
+                <span class="dashboard-card-arrow">→</span>
+            </a>
+
+            <a class="dashboard-action-card"
+               asp-controller="Media"
+               asp-action="Create">
+                <div class="dashboard-card-icon">ME</div>
+                <div class="dashboard-card-content">
+                    <h3>Create Media</h3>
+                    <p>Add a movie, TV show, or other MCU media.</p>
+                </div>
+                <span class="dashboard-card-arrow">→</span>
+            </a>
+
+            <a class="dashboard-action-card"
+               asp-controller="Admin"
+               asp-action="AddConnection">
+                <div class="dashboard-card-icon">CN</div>
+                <div class="dashboard-card-content">
+                    <h3>Create Connection</h3>
+                    <p>Connect characters with movies and other media.</p>
+                </div>
+                <span class="dashboard-card-arrow">→</span>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- DATA IMPORTS -->
+    <section class="dashboard-section">
+
+        <div class="dashboard-section-header">
+            <h2>Data Imports</h2>
+            <p>Import records from external Marvel data sources.</p>
+        </div>
+
+        <div class="dashboard-import-grid">
+
+            <!-- CHARACTERS -->
+            <div class="dashboard-import-card">
+                <div class="dashboard-import-category">CHARACTERS</div>
+                <h3>Import Characters</h3>
+                <p>Import superhero character information from SuperheroAPI.</p>
+
+                <form asp-controller="Character"
+                      asp-action="ImportCharacters"
+                      method="post"
+                      onsubmit="return confirm('Are you sure you want to import characters? This process may take some time.');">
+
+                    <button type="submit" class="dashboard-import-button">
+                        Import Characters
+                    </button>
+                </form>
+            </div>
+
+            <!-- MOVIES -->
+            <div class="dashboard-import-card">
+                <div class="dashboard-import-category">MEDIA</div>
+                <h3>Import Movies</h3>
+                <p>Import MCU movie information from the external API.</p>
+
+                <form asp-controller="Media"
+                      asp-action="ImportMovies"
+                      method="post"
+                      onsubmit="return confirm('Are you sure you want to import movies?');">
+
+                    <button type="submit" class="dashboard-import-button">
+                        Import Movies
+                    </button>
+                </form>
+            </div>
+
+            <!-- TV SHOWS -->
+            <div class="dashboard-import-card">
+                <div class="dashboard-import-category">MEDIA</div>
+                <h3>Import TV Shows</h3>
+                <p>Import MCU television series and season information.</p>
+
+                <form asp-controller="Media"
+                      asp-action="ImportShows"
+                      method="post"
+                      onsubmit="return confirm('Are you sure you want to import TV shows?');">
+
+                    <button type="submit" class="dashboard-import-button">
+                        Import TV Shows
+                    </button>
+                </form>
+            </div>
+
+            <!-- COMIC SERIES -->
+            <div class="dashboard-import-card">
+                <div class="dashboard-import-category">COMICS</div>
+                <h3>Import Comic Series</h3>
+                <p>Import comic series records into the archive.</p>
+
+                <form asp-controller="ComicSeries"
+                      asp-action="ImportComicSeries"
+                      method="post"
+                      onsubmit="return confirm('Are you sure you want to import all comic series? This may take several minutes.');">
+
+                    <button type="submit" class="dashboard-import-button">
+                        Import Comic Series
+                    </button>
+                </form>
+            </div>
+
+            <!-- COMIC ISSUES -->
+            <div class="dashboard-import-card">
+                <div class="dashboard-import-category">COMICS</div>
+                <h3>Import Comic Issues</h3>
+                <p>Import individual comic issues into the archive.</p>
+
+                <form asp-controller="ComicIssue"
+                      asp-action="ImportAllComicIssues"
+                      method="post"
+                      onsubmit="return confirm('Are you sure you want to import all comic issues? This may take several minutes.');">
+
+                    <button type="submit" class="dashboard-import-button">
+                        Import Comic Issues
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+        <p class="dashboard-import-notice">
+            Imports can take several minutes to complete. Avoid submitting the same import multiple times.
+        </p>
+
+    </section>
+
+</div>

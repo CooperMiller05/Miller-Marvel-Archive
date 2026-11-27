@@ -21,7 +21,10 @@ namespace MarvelArchive.Controllers
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-            var collections = await _context.Collections.Where(c => c.UserId == userId).ToListAsync();
+            var collections = await _context.Collections
+                .Where(c => c.UserId == userId)
+                .Include(c => c.CollectionItems)
+                .ToListAsync();
 
             return View(collections);
         }
@@ -107,10 +110,15 @@ namespace MarvelArchive.Controllers
 
         [Authorize]
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Collection collection)
         {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            collection.UserId = userId;
+
             _context.Collections.Add(collection);
-            _context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
 
             return RedirectToAction("Index");
         }

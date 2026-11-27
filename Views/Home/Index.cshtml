@@ -1,8 +1,116 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="home-page">
+
+    <!-- Hero Section -->
+    <section class="home-hero">
+        <div class="home-hero-content">
+            <span class="home-eyebrow">THE MARVEL ARCHIVE</span>
+
+            <h1>Explore the Marvel Universe.</h1>
+
+            <p>
+                Discover the characters, movies, television shows,
+                comics, and locations that bring Marvel stories to life.
+            </p>
+
+            <a asp-controller="Character"
+               asp-action="Index"
+               class="home-primary-button">
+                Explore Characters
+            </a>
+        </div>
+    </section>
+
+
+    <!-- Archive Navigation -->
+    <section class="home-explore">
+
+        <div class="home-section-header">
+            <span class="home-eyebrow">THE ARCHIVE</span>
+            <h2>Explore the Archive</h2>
+            <p>Everything you need to explore the Marvel Universe.</p>
+        </div>
+
+        <div class="home-card-grid">
+
+            <a asp-controller="Character"
+               asp-action="Index"
+               class="home-category-card">
+                <div class="home-card-number">01</div>
+                <h3>Characters</h3>
+                <p>
+                    Discover Marvel heroes, villains, their backgrounds,
+                    abilities, and connections.
+                </p>
+                <span class="home-card-link">Explore Characters →</span>
+            </a>
+
+            <a asp-controller="Media"
+               asp-action="Index"
+               class="home-category-card">
+                <div class="home-card-number">02</div>
+                <h3>Movies & TV</h3>
+                <p>
+                    Browse Marvel movies and television shows
+                    and explore their characters.
+                </p>
+                <span class="home-card-link">Explore Media →</span>
+            </a>
+
+            <a asp-controller="ComicSeries"
+               asp-action="Index"
+               class="home-category-card">
+                <div class="home-card-number">03</div>
+                <h3>Comics</h3>
+                <p>
+                    Explore comic series and individual issues
+                    from across the Marvel Universe.
+                </p>
+                <span class="home-card-link">Explore Comics →</span>
+            </a>
+
+            <a asp-controller="Map"
+               asp-action="Index"
+               class="home-category-card">
+                <div class="home-card-number">04</div>
+                <h3>Universe Map</h3>
+                <p>
+                    Discover real-world locations connected
+                    to Marvel characters and stories.
+                </p>
+                <span class="home-card-link">Explore Map →</span>
+            </a>
+
+            <a asp-controller="Collection"
+               asp-action="Index"
+               class="home-category-card">
+                <div class="home-card-number">05</div>
+                <h3>My Collections</h3>
+                <p>
+                    Create your own collections of favorite
+                    characters and Marvel media.
+                </p>
+                <span class="home-card-link">View Collections →</span>
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- About Section -->
+    <section class="home-about">
+        <span class="home-eyebrow">ABOUT THE PROJECT</span>
+
+        <h2>Your Gateway to Marvel.</h2>
+
+        <p>
+            The Marvel Archive is a fan-created database designed
+            to bring together the characters, stories, locations,
+            and connections that make up the Marvel Universe.
+        </p>
+    </section>
+
 </div>

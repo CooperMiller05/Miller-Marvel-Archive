@@ -95,6 +95,25 @@ namespace MarvelArchive.Migrations
                     b.ToTable("Characters");
                 });
 
+            modelBuilder.Entity("MarvelArchive.Models.CharacterLocation", b =>
+                {
+                    b.Property<int>("CharacterId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("LocationId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("RelationshipType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("CharacterId", "LocationId");
+
+                    b.HasIndex("LocationId");
+
+                    b.ToTable("CharacterLocations");
+                });
+
             modelBuilder.Entity("MarvelArchive.Models.CharacterMedia", b =>
                 {
                     b.Property<int>("CharacterId")
@@ -244,6 +263,43 @@ namespace MarvelArchive.Migrations
                     b.ToTable("ComicSeries");
                 });
 
+            modelBuilder.Entity("MarvelArchive.Models.MapLocation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("City")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ImageURL")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsVisible")
+                        .HasColumnType("bit");
+
+                    b.Property<double>("Latitude")
+                        .HasColumnType("float");
+
+                    b.Property<double>("Longitude")
+                        .HasColumnType("float");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("MapLocations");
+                });
+
             modelBuilder.Entity("MarvelArchive.Models.Media", b =>
                 {
                     b.Property<int>("Id")
@@ -314,6 +370,25 @@ namespace MarvelArchive.Migrations
                     b.ToTable("Media");
                 });
 
+            modelBuilder.Entity("MarvelArchive.Models.CharacterLocation", b =>
+                {
+                    b.HasOne("MarvelArchive.Models.Character", "Character")
+                        .WithMany("CharacterLocations")
+                        .HasForeignKey("CharacterId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MarvelArchive.Models.MapLocation", "MapLocation")
+                        .WithMany("CharacterLocations")
+                        .HasForeignKey("LocationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Character");
+
+                    b.Navigation("MapLocation");
+                });
+
             modelBuilder.Entity("MarvelArchive.Models.CharacterMedia", b =>
                 {
                     b.HasOne("MarvelArchive.Models.Character", "Character")
@@ -368,6 +443,8 @@ namespace MarvelArchive.Migrations
 
             modelBuilder.Entity("MarvelArchive.Models.Character", b =>
                 {
+                    b.Navigation("CharacterLocations");
+
                     b.Navigation("CharacterMedia");
                 });
 
@@ -379,6 +456,11 @@ namespace MarvelArchive.Migrations
             modelBuilder.Entity("MarvelArchive.Models.ComicSeries", b =>
                 {
                     b.Navigation("ComicIssues");
+                });
+
+            modelBuilder.Entity("MarvelArchive.Models.MapLocation", b =>
+                {
+                    b.Navigation("CharacterLocations");
                 });
 
             modelBuilder.Entity("MarvelArchive.Models.Media", b =>

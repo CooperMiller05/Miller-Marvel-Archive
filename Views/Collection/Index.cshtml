@@ -1,30 +1,91 @@
 ﻿@model IEnumerable<MarvelArchive.Models.Collection>
 
-<h1>Collections</h1>
+@{
+    ViewData["Title"] = "My Collections";
+}
 
-<br />
+<div class="collections-page">
 
-<div>
-    <a class="btn btn-primary" asp-action="Create">Create a New Collection</a>
+    <div class="collections-header">
+        <div>
+            <span class="collections-eyebrow">THE MARVEL ARCHIVE</span>
+            <h1>My Collections</h1>
+            <p>Build and organize your own corner of the Marvel Universe.</p>
+        </div>
+
+        <a class="collections-create-button" asp-action="Create">
+            + Create Collection
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="collections-empty-state">
+            <h2>No Collections Yet</h2>
+            <p>Create your first collection to start saving characters and media.</p>
+
+            <a class="collections-create-button" asp-action="Create">
+                Create Your First Collection
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="collections-grid">
+
+            @foreach (var collection in Model)
+            {
+                <div class="collection-card">
+
+                    <a class="collection-card-main"
+                       asp-action="Details"
+                       asp-route-id="@collection.Id">
+
+                        <div class="collection-cover">
+                            <span class="collection-cover-symbol">MARVEL</span>
+                        </div>
+
+                        <div class="collection-card-content">
+                            <h2>@collection.Name</h2>
+
+                            @if (!string.IsNullOrWhiteSpace(collection.Description))
+                            {
+                                <p>@collection.Description</p>
+                            }
+                            else
+                            {
+                                <p class="collection-no-description">
+                                    No description available.
+                                </p>
+                            }
+
+                            <span class="collection-item-count">
+                                @collection.CollectionItems.Count item(s)
+                            </span>
+                        </div>
+
+                    </a>
+
+                    <div class="collection-card-actions">
+                        <a asp-action="Details" asp-route-id="@collection.Id">
+                            View Collection
+                        </a>
+
+                        <div>
+                            <a asp-action="Edit" asp-route-id="@collection.Id">
+                                Edit
+                            </a>
+
+                            <a asp-action="Delete" asp-route-id="@collection.Id">
+                                Delete
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
 </div>
-
-<table>
-    <thead>
-        <tr>
-            <th></th>
-            <th>Collection Name</th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var collection in Model)
-        {
-            <tr>
-                <td>Image goes here...</td>
-                <td><a asp-action="Details" asp-route-id="@collection.Id">@collection.Name</a></td>
-                <td><a asp-action="Edit" asp-route-id="@collection.Id">Edit</a></td>
-                <td><a asp-action="Delete" asp-route-id="@collection.Id">Delete</a></td>
-            </tr>
-        }
-    </tbody>
-</table>

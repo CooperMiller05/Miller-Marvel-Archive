@@ -1,12 +1,61 @@
 ﻿@model MarvelArchive.Models.Character
+
 @{
     ViewData["Title"] = "Delete Character";
 }
 
-<h3>Are you sure you want to delete @Model.HeroName?</h3>
+<div class="archive-form-page">
+    <div class="archive-form-header">
+        <div>
+            <span class="archive-form-eyebrow">THE MARVEL ARCHIVE</span>
+            <h1>Delete Character</h1>
+            <p>Review this character before permanently deleting the record.</p>
+        </div>
+    </div>
 
-<form asp-action="Delete" method="post">
-    <button type="submit">Delete</button>
-</form>
+    <div class="delete-confirmation-card">
+        <div class="delete-warning">
+            <h2>Are you sure you want to delete this character?</h2>
+            <p>This action cannot be undone.</p>
+        </div>
 
-<a asp-action="Details" asp-route-id="@Model.Id">Cancel</a>
+        <div class="delete-record-summary">
+            @if (!string.IsNullOrWhiteSpace(Model.ImageURL))
+            {
+                <img src="@Model.ImageURL" alt="@Model.HeroName" class="delete-record-image" />
+            }
+            else
+            {
+                <div class="delete-record-image-placeholder">MARVEL</div>
+            }
+
+            <div class="delete-record-info">
+                <h3>@Model.HeroName</h3>
+
+                @if (!string.IsNullOrWhiteSpace(Model.RealName))
+                {
+                    <p><strong>Real Name:</strong> @Model.RealName</p>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(Model.Alignment))
+                {
+                    <p><strong>Alignment:</strong> @Model.Alignment</p>
+                }
+            </div>
+        </div>
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="archive-form-actions">
+                <button type="submit" class="archive-button archive-button-danger">
+                    Delete Character
+                </button>
+
+                <a asp-action="Index" class="archive-button archive-button-secondary">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

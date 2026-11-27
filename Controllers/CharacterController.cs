@@ -178,6 +178,11 @@ namespace MarvelArchive.Controllers
         {
             var character = await _context.Characters.FirstOrDefaultAsync(c => c.Id == id);
 
+            if (character == null)
+            {
+                return NotFound();
+            }
+
             return View(character);
         }
 

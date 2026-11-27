@@ -1,12 +1,66 @@
 ﻿@model MarvelArchive.Models.Media
+
 @{
     ViewData["Title"] = "Delete Media";
 }
 
-<h3>Are you sure you want to delete @Model.Title?</h3>
+<div class="archive-form-page">
+    <div class="archive-form-header">
+        <div>
+            <span class="archive-form-eyebrow">THE MARVEL ARCHIVE</span>
+            <h1>Delete Media</h1>
+            <p>Review this media entry before permanently deleting the record.</p>
+        </div>
+    </div>
 
-<form asp-action="Delete" method="post">
-    <button type="submit">Delete</button>
-</form>
+    <div class="delete-confirmation-card">
+        <div class="delete-warning">
+            <h2>Are you sure you want to delete this media?</h2>
+            <p>This action cannot be undone.</p>
+        </div>
 
-<a asp-action="Details" asp-route-id="@Model.Id">Cancel</a>
+        <div class="delete-record-summary">
+            @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" alt="@Model.Title" class="delete-record-image" />
+            }
+            else
+            {
+                <div class="delete-record-image-placeholder">MARVEL</div>
+            }
+
+            <div class="delete-record-info">
+                <h3>@Model.Title</h3>
+
+                @if (!string.IsNullOrWhiteSpace(Model.Type))
+                {
+                    <p><strong>Type:</strong> @Model.Type</p>
+                }
+
+                @if (Model.ReleaseDate != null)
+                {
+                    <p><strong>Release Date:</strong> @Model.ReleaseDate</p>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(Model.Director))
+                {
+                    <p><strong>Director:</strong> @Model.Director</p>
+                }
+            </div>
+        </div>
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="archive-form-actions">
+                <button type="submit" class="archive-button archive-button-danger">
+                    Delete Media
+                </button>
+
+                <a asp-action="Index" class="archive-button archive-button-secondary">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

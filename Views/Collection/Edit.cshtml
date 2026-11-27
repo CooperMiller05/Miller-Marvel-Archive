@@ -1,23 +1,62 @@
 ﻿@model MarvelArchive.Models.Collection
+
 @{
-    ViewData["Title"] = Model.Name + " - Edit";
+    ViewData["Title"] = "Edit Collection";
 }
 
-<h1>@Model.Name</h1>
-<br />
-<form asp-action="Edit" method="post">
+<div class="archive-form-page">
+    <div class="archive-form-header">
+        <div>
+            <span class="archive-form-eyebrow">THE MARVEL ARCHIVE</span>
+            <h1>Edit Collection</h1>
+            <p>Update your collection's name, description, and privacy settings.</p>
+        </div>
+    </div>
 
-    <label>Name:</label>
-    <input asp-for="Name" />
-    <br />
-    <label>Description:</label>
-    <textarea asp-for="Description"></textarea>
-    <br />
-    <label>Do you want to collection to be public?</label>
-    <input asp-for="isPublic" />
-    <br />
-    <button type="submit">Save</button>
+    <form asp-action="Edit" method="post" class="archive-form">
+        <input type="hidden" asp-for="Id" />
 
-</form>
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
 
-<a asp-action="Index">Cancel</a>
+        <section class="form-section">
+            <h2>Collection Information</h2>
+            <p class="form-section-description">Update the name and description of your collection.</p>
+
+            <div class="form-group">
+                <label asp-for="Name">Collection Name</label>
+                <input asp-for="Name" placeholder="e.g. Favorite Marvel Characters" />
+                <span asp-validation-for="Name" class="field-validation"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Description">Description</label>
+                <textarea asp-for="Description" rows="5"
+                          placeholder="What is this collection about?"></textarea>
+                <span asp-validation-for="Description" class="field-validation"></span>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Privacy Settings</h2>
+            <p class="form-section-description">Choose who can view your collection.</p>
+
+            <div class="form-checkbox-group">
+                <div>
+                    <label asp-for="isPublic">Make this collection public</label>
+                    <p>When enabled, other visitors can view this collection.</p>
+                </div>
+                <input asp-for="isPublic" />
+            </div>
+        </section>
+
+        <div class="archive-form-actions">
+            <button type="submit" class="archive-button archive-button-primary">
+                Save Changes
+            </button>
+
+            <a asp-action="Index" class="archive-button archive-button-secondary">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>

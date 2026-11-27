@@ -1,67 +1,163 @@
 ﻿@model MarvelArchive.Models.Media
+
 @{
-    ViewData["Title"] = Model.Title + " - Edit";
+    ViewData["Title"] = "Edit Media";
 }
 
-<h1>@Model.Title</h1>
-<br />
+<div class="archive-form-page">
+    <div class="archive-form-header">
+        <div>
+            <span class="archive-form-eyebrow">THE MARVEL ARCHIVE</span>
+            <h1>Edit Media</h1>
+            <p>Update the information for this movie, television show, or other media.</p>
+        </div>
+    </div>
 
-<form asp-action="Edit" method="post">
-    <label>Title:</label>
-    <input asp-for="Title" />
-    <br />
-    <label>Description:</label>
-    <textarea asp-for="Description"></textarea>
-    <br />
-    <label>Type:</label>
-    <input asp-for="Type" />
-    <br />
-    <label>Release Date:</label>
-    <input asp-for="ReleaseDate" />
-    <br />
-    <label>Box Office:</label>
-    <input asp-for="BoxOffice" />
-    <br />
-    <label>Duration:</label>
-    <input asp-for="Duration" />
-    <br />
-    <label>Image URL:</label>
-    <input asp-for="ImageUrl" />
-    <br />
-    <label>Trailer URL:</label>
-    <input asp-for="TrailerUrl" />
-    <br />
-    <label>Director:</label>
-    <input asp-for="Director" />
-    <br />
-    <label>Phase:</label>
-    <input asp-for="Phase" />
-    <br />
-    <label>Saga:</label>
-    <input asp-for="Saga" />
-    <br />
-    <label>Chronology:</label>
-    <input asp-for="Chronology" />
-    <br />
-    <label>Studio:</label>
-    <input asp-for="Studio" />
-    <br />
-    <label>Multiverse Designation</label>
-    <input asp-for="MultiverseDesignation" />
-    <br />
-    <label>Is this an MCU Movie/TV Show?</label>
-    <input asp-for="IsMCU" />
-    <br />
-    <label>Season:</label>
-    <input asp-for="Season" />
-    <br />
-    <label>Episodes:</label>
-    <input asp-for="Episodes" />
-    <br />
-    <label>Do you want to make this visible?</label>
-    <input asp-for="IsVisible" />
-    <br /><br />
-    <button type="submit">Save</button>
-</form>
+    <form asp-action="Edit" method="post" class="archive-form">
+        <input type="hidden" asp-for="Id" />
 
-    <a asp-action="Index">Cancel</a>
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+        <section class="form-section">
+            <h2>Media Information</h2>
+            <p class="form-section-description">Update the basic details for this movie or show.</p>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label asp-for="Title">Title</label>
+                    <input asp-for="Title" placeholder="Media title" />
+                    <span asp-validation-for="Title" class="field-validation"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Type">Type</label>
+                    <input asp-for="Type" placeholder="e.g. Movie, TV Show" />
+                    <span asp-validation-for="Type" class="field-validation"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="ReleaseDate">Release Date</label>
+                    <input asp-for="ReleaseDate" />
+                    <span asp-validation-for="ReleaseDate" class="field-validation"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Duration">Duration</label>
+                    <input asp-for="Duration" placeholder="e.g. 125 minutes" />
+                    <span asp-validation-for="Duration" class="field-validation"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="BoxOffice">Box Office</label>
+                    <input asp-for="BoxOffice" placeholder="e.g. $1,000,000,000" />
+                    <span asp-validation-for="BoxOffice" class="field-validation"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Director">Director</label>
+                    <input asp-for="Director" />
+                    <span asp-validation-for="Director" class="field-validation"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Studio">Studio</label>
+                    <input asp-for="Studio" />
+                    <span asp-validation-for="Studio" class="field-validation"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Phase">MCU Phase</label>
+                    <input asp-for="Phase" placeholder="e.g. Phase 1" />
+                    <span asp-validation-for="Phase" class="field-validation"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Saga">Saga</label>
+                    <input asp-for="Saga" placeholder="e.g. Infinity Saga" />
+                    <span asp-validation-for="Saga" class="field-validation"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Chronology">Chronology</label>
+                    <input asp-for="Chronology" />
+                    <span asp-validation-for="Chronology" class="field-validation"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="MultiverseDesignation">Multiverse Designation</label>
+                    <input asp-for="MultiverseDesignation" />
+                    <span asp-validation-for="MultiverseDesignation" class="field-validation"></span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Description">Description</label>
+                <textarea asp-for="Description" rows="5"
+                          placeholder="Enter a description of this media..."></textarea>
+                <span asp-validation-for="Description" class="field-validation"></span>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Media Assets</h2>
+            <p class="form-section-description">Update the cover image and trailer links.</p>
+
+            <div class="form-group">
+                <label asp-for="ImageUrl">Image URL</label>
+                <input asp-for="ImageUrl" placeholder="https://..." />
+                <span asp-validation-for="ImageUrl" class="field-validation"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="TrailerUrl">Trailer URL</label>
+                <input asp-for="TrailerUrl" placeholder="https://..." />
+                <span asp-validation-for="TrailerUrl" class="field-validation"></span>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Additional Details</h2>
+            <p class="form-section-description">Update television-specific information where applicable.</p>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label asp-for="Season">Season</label>
+                    <input asp-for="Season" />
+                    <span asp-validation-for="Season" class="field-validation"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Episodes">Episodes</label>
+                    <input asp-for="Episodes" />
+                    <span asp-validation-for="Episodes" class="field-validation"></span>
+                </div>
+            </div>
+
+            <div class="form-checkbox-group">
+                <div>
+                    <label asp-for="IsMCU">Part of the MCU</label>
+                    <p>Enable this if the media is part of the Marvel Cinematic Universe.</p>
+                </div>
+                <input asp-for="IsMCU" />
+            </div>
+
+            <div class="form-checkbox-group">
+                <div>
+                    <label asp-for="IsVisible">Visible to the public</label>
+                    <p>When enabled, this media entry can appear in the public archive.</p>
+                </div>
+                <input asp-for="IsVisible" />
+            </div>
+        </section>
+
+        <div class="archive-form-actions">
+            <button type="submit" class="archive-button archive-button-primary">
+                Save Changes
+            </button>
+
+            <a asp-action="Index" class="archive-button archive-button-secondary">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>

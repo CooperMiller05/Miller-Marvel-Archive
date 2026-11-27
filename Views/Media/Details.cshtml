@@ -38,7 +38,7 @@
                     <span>@Model.ReleaseDate</span>
                 }
 
-                @if (Model.Duration != null)
+                @if (Model.Duration != null && Model.Duration > 0)
                 {
                     <span>@Model.Duration minutes</span>
                 }

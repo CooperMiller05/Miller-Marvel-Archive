@@ -97,7 +97,7 @@ namespace MarvelArchive.Controllers
 
         public async Task<IActionResult> Details(int id)
         {
-            var media = await _context.Media.FirstOrDefaultAsync(m => m.Id == id);
+            var media = await _context.Media.Include(m => m.CharacterMedia).ThenInclude(cm => cm.Character).FirstOrDefaultAsync(m => m.Id == id);
 
             if (media == null)
             {

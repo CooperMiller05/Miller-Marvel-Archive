@@ -1,26 +1,178 @@
 ﻿@model MarvelArchive.Models.Collection
 
-<h1>@Model.Name</h1>
-
-<p>@Model.Description</p>
-
-@if (!Model.CollectionItems.Any())
-{
-    <p>This collection is empty.</p>
+@{
+    ViewData["Title"] = Model.Name;
 }
-else
-{
-    @foreach (var item in Model.CollectionItems)
+
+<div class="collection-details-page">
+
+    <div class="collection-details-header">
+
+        <div>
+            <a class="collection-back-link" asp-action="Index">
+                ← Back to Collections
+            </a>
+
+            <span class="collections-eyebrow">THE MARVEL ARCHIVE</span>
+
+            <h1>@Model.Name</h1>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Description))
+            {
+                <p class="collection-details-description">
+                    @Model.Description
+                </p>
+            }
+            else
+            {
+                <p class="collection-details-description">
+                    No description available.
+                </p>
+            }
+
+            <span class="collection-details-count">
+                @Model.CollectionItems.Count item(s)
+            </span>
+        </div>
+
+        <div class="collection-details-actions">
+            <a class="collection-edit-button"
+               asp-action="Edit"
+               asp-route-id="@Model.Id">
+                Edit Collection
+            </a>
+        </div>
+
+    </div>
+
+    @if (!Model.CollectionItems.Any())
     {
-        @if (item.Character != null)
+        <div class="collections-empty-state">
+            <h2>This Collection Is Empty</h2>
+            <p>Visit the Characters or Media pages to start adding items.</p>
+
+            <div class="collection-empty-links">
+                <a asp-controller="Character" asp-action="Index">
+                    Browse Characters
+                </a>
+
+                <a asp-controller="Media" asp-action="Index">
+                    Browse Media
+                </a>
+            </div>
+        </div>
+    }
+    else
+    {
+        var characterItems = Model.CollectionItems
+        .Where(item => item.Character != null)
+        .ToList();
+
+        var mediaItems = Model.CollectionItems
+        .Where(item => item.Media != null)
+        .ToList();
+
+        @if (characterItems.Any())
         {
-            <p>@item.Character.HeroName</p>
+            <section class="collection-items-section">
+
+                <div class="collection-items-heading">
+                    <h2>Characters</h2>
+                    <span>@characterItems.Count</span>
+                </div>
+
+                <div class="collection-items-grid">
+
+                    @foreach (var item in characterItems)
+                    {
+                        <a class="collection-item-card"
+                           asp-controller="Character"
+                           asp-action="Details"
+                           asp-route-id="@item.Character.Id">
+
+                            <div class="collection-item-image">
+                                @if (!string.IsNullOrWhiteSpace(item.Character.ImageURL))
+                                {
+                                    <img src="@item.Character.ImageURL"
+                                         alt="@item.Character.HeroName" />
+                                }
+                                else
+                                {
+                                    <div class="collection-item-placeholder">
+                                        No Image
+                                    </div>
+                                }
+                            </div>
+
+                            <div class="collection-item-info">
+                                <h3>@item.Character.HeroName</h3>
+
+                                @if (!string.IsNullOrWhiteSpace(item.Character.RealName))
+                                {
+                                    <p>@item.Character.RealName</p>
+                                }
+
+                                <span>View Character →</span>
+                            </div>
+
+                        </a>
+                    }
+
+                </div>
+
+            </section>
         }
-        else if (item.Media != null)
+
+        @if (mediaItems.Any())
         {
-            <p>@item.Media.Title</p>
+            <section class="collection-items-section">
+
+                <div class="collection-items-heading">
+                    <h2>Movies & TV Shows</h2>
+                    <span>@mediaItems.Count</span>
+                </div>
+
+                <div class="collection-items-grid">
+
+                    @foreach (var item in mediaItems)
+                    {
+                        <a class="collection-item-card"
+                           asp-controller="Media"
+                           asp-action="Details"
+                           asp-route-id="@item.Media.Id">
+
+                            <div class="collection-item-image">
+                                @if (!string.IsNullOrWhiteSpace(item.Media.ImageUrl))
+                                {
+                                    <img src="@item.Media.ImageUrl"
+                                         alt="@item.Media.Title" />
+                                }
+                                else
+                                {
+                                    <div class="collection-item-placeholder">
+                                        No Image
+                                    </div>
+                                }
+                            </div>
+
+                            <div class="collection-item-info">
+                                <h3>@item.Media.Title</h3>
+
+                                @if (!string.IsNullOrWhiteSpace(item.Media.Type))
+                                {
+                                    <p>@item.Media.Type</p>
+                                }
+
+                                <span>View Media →</span>
+                            </div>
+
+                        </a>
+                    }
+
+                </div>
+
+            </section>
         }
     }
-}
 
-<a asp-action="Index">Back</a>
+</div>

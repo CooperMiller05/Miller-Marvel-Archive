@@ -36,6 +36,8 @@ namespace MarvelArchive.Models
 
         public ICollection<CharacterMedia> CharacterMedia { get; set; } = new List<CharacterMedia>();
 
+        public ICollection<CharacterLocation> CharacterLocations { get; set; } = new List<CharacterLocation>();
+
         public string GetAlignmentValue()
         {
             if (Alignment == "good")

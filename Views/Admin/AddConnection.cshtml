@@ -1,38 +1,69 @@
 ﻿@model MarvelArchive.Models.CharacterMedia
+
 @{
     ViewData["Title"] = "Create Connection";
 }
 
-<h1>Add Connection</h1>
+<div class="archive-form-page">
+    <div class="archive-form-header">
+        <div>
+            <span class="archive-form-eyebrow">THE MARVEL ARCHIVE</span>
+            <h1>Create Character Connection</h1>
+            <p>Connect a Marvel character to a movie or television show.</p>
+        </div>
+    </div>
 
-<br />
-<hr />
-<br />
+    <form asp-action="AddConnection" method="post" class="archive-form">
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
 
-<form asp-action="AddConnection" method="post">
-    <label>Character:</label>
-    <select name="CharacterId" class="form-select">
-        <option value="">-- Select a Character --</option>
+        <section class="form-section">
+            <h2>Connection Details</h2>
+            <p class="form-section-description">
+                Select the character and the media entry you want to connect.
+            </p>
 
-        @foreach (var character in ViewBag.Characters)
-        {
-            <option value="@character.Id" selected="@(ViewBag.SelectedCharacterId == character.Id)">@character.HeroName</option>
-        }
-    </select>
+            <div class="form-group">
+                <label asp-for="CharacterId">Character</label>
+                <select asp-for="CharacterId" class="form-select">
+                    <option value="">-- Select a Character --</option>
 
-    <br />
-    <br />
+                    @foreach (var character in ViewBag.Characters)
+                    {
+                        <option value="@character.Id"
+                                selected="@(ViewBag.SelectedCharacterId == character.Id)">
+                            @character.HeroName
+                        </option>
+                    }
+                </select>
+                <span asp-validation-for="CharacterId" class="field-validation"></span>
+            </div>
 
-    <label>Media:</label>
-    <select name="MediaId" class="form-select">
-        <option value="">-- Select a Movie/TV Show --</option>
+            <div class="form-group">
+                <label asp-for="MediaId">Movie / TV Show</label>
+                <select asp-for="MediaId" class="form-select">
+                    <option value="">-- Select a Movie / TV Show --</option>
 
-        @foreach (var media in ViewBag.Media)
-        {
-            <option value="@media.Id" selected="@(ViewBag.SelectedMediaId == media.Id)">@media.Title</option>
-        }
-    </select>
+                    @foreach (var media in ViewBag.Media)
+                    {
+                        <option value="@media.Id"
+                                selected="@(ViewBag.SelectedMediaId == media.Id)">
+                            @media.Title
+                        </option>
+                    }
+                </select>
+                <span asp-validation-for="MediaId" class="field-validation"></span>
+            </div>
+        </section>
 
+        <div class="archive-form-actions">
+            <button type="submit" class="archive-button archive-button-primary">
+                Create Connection
+            </button>
 
-    <button type="submit">Create</button>
-</form>
+            <a asp-controller="Admin" asp-action="Dashboard"
+               class="archive-button archive-button-secondary">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>

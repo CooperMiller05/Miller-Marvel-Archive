@@ -1,22 +1,113 @@
 ﻿@{
-    ViewData["Title"] = "Marvel Map";
+    ViewData["Title"] = "Marvel Universe Map";
 }
 
-<link rel="stylesheet" href="~/lib/leaflet/dist/leaflet.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
-<h1>Marvel Universe Map</h1>
+<div class="map-page">
+    <div class="map-header">
+        <h1>Marvel Universe Map</h1>
+        <p>Explore the places connected to your favorite Marvel characters.</p>
+    </div>
 
-<div id="map"></div>
+    <div class="map-layout">
+        <div id="marvelMap"></div>
+
+        <div id="locationPanel">
+            <h2>Explore the Map</h2>
+            <p>Select a marker to discover more about that location.</p>
+        </div>
+    </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 @section Scripts {
-    <script src="~/lib/leaflet/dist/leaflet.js"></script>
-
     <script>
-        var map = L.map('map').setView([39.8283, -98.5795], 4);
+        const map = L.map('marvelMap').setView([40.7500, -73.9500], 12);
 
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 19,
-            attribution: '&copy; OpenStreetMap'
-        }).addTo(map);
+                L.tileLayer(
+            'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+            {
+                attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+                maxZoom: 16
+            }
+        ).addTo(map);
+
+        fetch('@Url.Action("GetLocations", "Map")')
+            .then(response => response.json())
+            .then(locations => {
+
+                locations.forEach(location => {
+
+                            const marvelIcon = L.divIcon({
+            className: 'custom-marvel-marker',
+            html: '<div class="marvel-map-marker"></div>',
+            iconSize: [20, 20],
+            iconAnchor: [10, 10]
+        });
+
+        const marker = L.marker(
+            [location.latitude, location.longitude],
+            { icon: marvelIcon }
+        ).addTo(map);
+
+                            marker.on('click', function () {
+            showLocationDetails(location);
+        });
+
+                });
+
+            })
+            .catch(error => {
+                console.error('Error loading map locations:', error);
+            });
+
+                    function showLocationDetails(location) {
+            const panel = document.getElementById('locationPanel');
+
+            let characterList = '';
+
+            location.characters.forEach(character => {
+                characterList += `
+                    <div class="map-character">
+                        <div class="map-character-info">
+                            <h3>${character.heroName}</h3>
+                            <span>${character.relationshipType}</span>
+                        </div>
+
+                        <a href="/Character/Details/${character.id}"
+                           class="map-character-link">
+                            View Profile →
+                        </a>
+                    </div>
+                `;
+            });
+
+            panel.innerHTML = `
+                <div class="location-panel-content">
+                    <span class="map-eyebrow">LOCATION DATABASE</span>
+
+                    <h2>${location.name}</h2>
+
+                    <p class="map-city">${location.city}</p>
+
+                    <p class="map-description">
+                        ${location.description}
+                    </p>
+
+                    <div class="map-panel-divider"></div>
+
+                    <h3 class="associated-heading">
+                        Associated Characters
+                        <span>${location.characters.length}</span>
+                    </h3>
+
+                    <div class="map-character-list">
+                        ${characterList || '<p>No associated characters found.</p>'}
+                    </div>
+                </div>
+            `;
+        }
     </script>
 }

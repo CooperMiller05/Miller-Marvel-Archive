@@ -24,6 +24,12 @@ namespace MarvelArchive.Data
             modelBuilder.Entity<ComicSeries>().HasIndex(s => s.SeriesId).IsUnique();
 
             modelBuilder.Entity<ComicIssue>().HasIndex(i => i.IssueId).IsUnique();
+
+            modelBuilder.Entity<CharacterLocation>().HasKey(cl => new { cl.CharacterId, cl.LocationId });
+
+            modelBuilder.Entity<CharacterLocation>().HasOne(cl => cl.Character).WithMany(c => c.CharacterLocations).HasForeignKey(cl => cl.CharacterId);
+
+            modelBuilder.Entity<CharacterLocation>().HasOne(cl => cl.MapLocation).WithMany(l => l.CharacterLocations).HasForeignKey(cl => cl.LocationId);
         }
 
         public DbSet<CharacterMedia> CharacterMedia { get; set; }
@@ -34,5 +40,8 @@ namespace MarvelArchive.Data
 
         public DbSet<ComicIssue> ComicIssues { get; set; }
         public DbSet<ComicSeries> ComicSeries { get; set; }
+
+        public DbSet<MapLocation> MapLocations { get; set; }
+        public DbSet<CharacterLocation> CharacterLocations { get; set; }
     }
 }
