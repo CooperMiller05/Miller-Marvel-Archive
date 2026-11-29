@@ -21,10 +21,7 @@ namespace MarvelArchive.Controllers
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-            var collections = await _context.Collections
-                .Where(c => c.UserId == userId)
-                .Include(c => c.CollectionItems)
-                .ToListAsync();
+            var collections = await _context.Collections.Where(c => c.UserId == userId).Include(c => c.CollectionItems).ToListAsync();
 
             return View(collections);
         }

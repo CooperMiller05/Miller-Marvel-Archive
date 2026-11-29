@@ -24,13 +24,10 @@ namespace MarvelArchive.Controllers
         }
 
         [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> AddConnection(int? characterId, int? mediaId)
+        public async Task<IActionResult> AddConnection()
         {
             ViewBag.Characters = await _context.Characters.ToListAsync();
             ViewBag.Media = await _context.Media.ToListAsync();
-
-            ViewBag.SelectedCharacterId = characterId;
-            ViewBag.SelectedMediaId = mediaId;
 
             return View();
         }
@@ -44,7 +41,7 @@ namespace MarvelArchive.Controllers
             _context.CharacterMedia.Add(characterMedia);
             await _context.SaveChangesAsync();
 
-            return RedirectToAction("Dashboard");
+            return RedirectToAction("AddConnection");
         }
     }
 }

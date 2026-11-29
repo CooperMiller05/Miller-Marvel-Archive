@@ -220,28 +220,6 @@ namespace MarvelArchive.Controllers
         }
 
         [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> ImportSuperheroCharacters()
-        {
-            for (int id = 1; id <= 731; id++)
-            {
-                var character = await _superheroApiService.GetCharacterAsync(id);
-
-                if (character != null)
-                {
-                    var exists = await _context.Characters.AnyAsync(c => c.HeroName == character.HeroName);
-
-                    if (exists == false)
-                    {
-                        _context.Characters.Add(character);
-                    }
-                }
-            }
-            await _context.SaveChangesAsync();
-
-            return Ok("import complete");
-        }
-
-        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> ImportCharacters()
         {
             for (int id = 1; id <= 731; id++)

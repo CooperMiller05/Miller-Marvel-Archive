@@ -20,28 +20,22 @@ namespace MarvelArchive.Controllers
 
         public async Task<IActionResult> GetLocations()
         {
-            var locations = await _context.MapLocations
-                .Where(l => l.IsVisible)
-                .Select(l => new
-                {
-                    l.Id,
-                    l.Name,
-                    l.Description,
-                    l.City,
-                    l.Latitude,
-                    l.Longitude,
+            var locations = await _context.MapLocations.Where(l => l.IsVisible).Select(l => new
+            {
+                l.Id,
+                l.Name,
+                l.Description,
+                l.City,
+                l.Latitude,
+                l.Longitude,
 
-                    Characters = l.CharacterLocations
-                        .Where(cl => cl.Character.IsVisible)
-                        .Select(cl => new
-                        {
-                            cl.Character.Id,
-                            cl.Character.HeroName,
-                            cl.RelationshipType
-                        })
-                        .ToList()
-                })
-                .ToListAsync();
+                Characters = l.CharacterLocations.Where(cl => cl.Character.IsVisible).Select(cl => new
+                {
+                    cl.Character.Id,
+                    cl.Character.HeroName,
+                    cl.RelationshipType
+                }).ToList()
+            }).ToListAsync();
 
             return Json(locations);
         }
