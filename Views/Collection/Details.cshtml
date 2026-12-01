@@ -64,13 +64,9 @@
     }
     else
     {
-        var characterItems = Model.CollectionItems
-        .Where(item => item.Character != null)
-        .ToList();
+        var characterItems = Model.CollectionItems.Where(item => item.Character != null).ToList();
 
-        var mediaItems = Model.CollectionItems
-        .Where(item => item.Media != null)
-        .ToList();
+        var mediaItems = Model.CollectionItems.Where(item => item.Media != null).ToList();
 
         @if (characterItems.Any())
         {
